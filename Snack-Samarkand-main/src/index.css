@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 100% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 90% 55%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 63%;
+    --accent: 38 90% 55%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 100% 27%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0F0F0F;
+    color: hsl(var(--foreground));
+    font-family: "Inter", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-gold text-brand-black font-semibold px-6 py-3 rounded-full 
+           hover:bg-brand-gold-light transition-all duration-300 
+           transform hover:scale-105 hover:shadow-lg hover:shadow-brand-gold/30
+           focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-black
+           active:scale-95 text-sm md:text-base;
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white font-semibold px-5 py-2.5 rounded-full 
+           hover:bg-[#20BD5A] transition-all duration-300 
+           transform hover:scale-105 hover:shadow-lg hover:shadow-[#25D366]/30
+           focus:outline-none active:scale-95 text-sm inline-flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-white mb-3;
+  }
+
+  .section-subtitle {
+    @apply text-brand-gold font-body text-sm uppercase tracking-widest font-medium mb-2;
+  }
+
+  .card-food {
+    @apply bg-brand-charcoal-light rounded-2xl overflow-hidden 
+           border border-white/5 hover:border-brand-gold/30
+           transition-all duration-300 hover:transform hover:-translate-y-1
+           hover:shadow-xl hover:shadow-brand-red/20;
+  }
+
+  .divider-gold {
+    @apply w-16 h-1 bg-gradient-gold rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #F5A623, #FFD580);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, #FF4444, #8B0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-hero-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
